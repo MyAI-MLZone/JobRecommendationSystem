@@ -1,0 +1,4 @@
+job_skills dataset columns and inferred data types
+
+job_link:   string
+job_skills: string

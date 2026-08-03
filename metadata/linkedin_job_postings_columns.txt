@@ -1,0 +1,16 @@
+linkedin_job_postings dataset columns and inferred data types
+
+job_link:                   string
+last_processed_time:        string
+got_summary:                string
+got_ner:                    string
+is_being_worked:            string
+job_title:                  string
+company:                    string
+job_location:               string
+first_seen:                 datetime
+search_city:                string
+search_country:             string
+search_position:            string
+job_level:                  string
+job_type:                   string
