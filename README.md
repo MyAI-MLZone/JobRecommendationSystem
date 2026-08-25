@@ -44,14 +44,15 @@ Use classification models to evaluate the job matching.
 #### Results
 What did your research find?
 
-The prototype produces sensible, semantically relevant job matches that go beyond exact keyword overlaps (e.g., matching by intent and skills).
+##### **Here is the summary of main achievements:**
 
-Embedding-based retrieval reduced many false-negative matches that occurred in the keyword baseline and surfaced candidates for jobs that used different vocabulary for similar responsibilities.
+##### We built and validated a prototype job-recommendation approach that:
 
-Error analysis identified common pain points to address next: location handling and ambiguous job titles, the need for canonical skill normalization, and cold-start cases for new users or jobs.
+###### 1. Turns job descriptions and candidate profiles into searchable semantic representations (embeddings), 
 
-An offline evaluation harness was created to compare approaches quantitatively and to support future A/B test hypotheses.
+###### 2. produced initial candidate→job matches, and evaluated those matches with a number of classification techniques. 
 
+##### The proof-of-concept demonstrates that embedding-based matching (text + skills) surfaces relevant jobs beyond simple keyword matching.
 
 #### Next steps
 What suggestions do you have for next steps?
