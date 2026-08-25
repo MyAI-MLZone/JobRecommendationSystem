@@ -1,27 +1,76 @@
-# Job Recommendation System
+### Job Recommendation System
 
-This repository contains a job recommendation system project that combines job-posting data, synthetic user profiles, and user interaction data to build and explore recommendation approaches. The workflow is implemented in a Jupyter notebook and supported by Python scripts that generate synthetic users and interactions from job postings.
+**Author** - Parul Bhasin
 
-## Overview
+#### Executive summary
+We built a reproducible prototype that converts job descriptions and candidate profiles into semantic embeddings, uses those embeddings to produce ranked job recommendations, and evaluated the approach with an offline experiment. The prototype demonstrates that semantic (embedding-based) matching surfaces more relevant opportunities than simple keyword matching and provides a clear path to a pilot-ready recommendation service.
 
-The project demonstrates how to:
+#### Rationale
+Why should anyone care about this question?
 
-- clean and preprocess job posting data
-- create synthetic user profiles from job interactions
-- generate user-to-job interaction records
-- build a content-based recommendation model using TF-IDF and cosine similarity
-- recommend job titles based on user-provided skill descriptions
+Current keyword-based job matching often misses intent, synonyms, and implicit skills. Semantic matching reduces noisy keyword matches, surfaces better-fit jobs, and can increase candidate engagement (clicks and applies) and the quality of hires — improving both user experience and business hiring metrics.
 
-## Project Structure
+#### Research Question
+What are you trying to answer?
 
-- `job-recommendation.ipynb` – main notebook for data loading, cleaning, EDA, feature engineering, modeling, and recommendation generation
-- `Scripts/generate_users.py` – generates synthetic user profiles from job postings
-- `Scripts/generate_user_interactions.py` – generates synthetic user interaction data
+Can embedding-based semantic matching (optionally combined with interaction signals) produce more relevant job recommendations than a keyword or TF-IDF baseline, and can this approach be operationalized into a production-ready recommender that measurably increases candidate engagement?
+
+#### Data Sources
+What data will you use to answer you question?
+
+**Job postings**: title, description, required skills, location, company metadata, posting date.
+
+**Candidate profiles / resumes**: skills, experience, seniority, location preferences.
+
+**Interaction logs** (historical): impressions, clicks, saves, applications (used for offline evaluation and later for training personalization).
+
+**Canonical skill mappings** / taxonomy (when available) for normalization.
+
+
+#### Methodology
+What methods are you using to answer the question?
+
+Text normalization and feature extraction (skills, seniority, location).
+
+Sentence / document embeddings (e.g., Sentence-Transformers) to build job and user vectors.
+
+Candidate→job retrieval using Cosine similarity on embeddings.
+
+Baseline comparisons with TF-IDF / keyword matching.
+
+Use classification models to evaluate the job matching.
+
+
+#### Results
+What did your research find?
+
+The prototype produces sensible, semantically relevant job matches that go beyond exact keyword overlaps (e.g., matching by intent and skills).
+
+Embedding-based retrieval reduced many false-negative matches that occurred in the keyword baseline and surfaced candidates for jobs that used different vocabulary for similar responsibilities.
+
+Error analysis identified common pain points to address next: location handling and ambiguous job titles, the need for canonical skill normalization, and cold-start cases for new users or jobs.
+
+An offline evaluation harness was created to compare approaches quantitatively and to support future A/B test hypotheses.
+
+
+#### Next steps
+What suggestions do you have for next steps?
+
+### How this work powers future steps (concrete uses):
+
+ 1. Use the prototype embeddings and retrieval approach as the retrieval layer for a production API 
+ 2. Use the combined embeddings(user profile + user interactions) to train a ranker for more personalized recommendations. This will increase user engagement.
+
+
+#### Outline of project
+
 - `data/` – generated datasets such as `users.csv` and `user_interactions.csv`
-- `images/` – project-related visuals and outputs
-- `metadata/` – supporting metadata files
+- `Scripts/` - folder contains the scripts used to generate synthetic data.
+- `job-recommendation.ipynb` – main notebook for data loading, cleaning, EDA, feature engineering, modeling, and recommendation generation
+– `images/` - project-related visuals and outputs
 
-## Main Workflow
+
+### Main Workflow
 
 1. Load and clean job postings and skills data.
 2. Create a TF-IDF representation of cleaned job skills.
@@ -29,7 +78,7 @@ The project demonstrates how to:
 4. Compute similarity between a user’s skill input and job postings.
 5. Recommend the most relevant job titles.
 
-## Synthetic Data Generation
+### Synthetic Data Generation
 
 The repository includes helper scripts for creating realistic synthetic datasets:
 
@@ -61,17 +110,17 @@ Install the required Python packages before running the notebook or scripts:
 pip install pandas numpy scikit-learn matplotlib seaborn jupyter
 ```
 
-## Usage
+### Usage
 
-### Run the notebook
+#### Run the notebook
 
-Start Jupyter Notebook and open `job-recommendation-fmodified.ipynb`:
+Start Jupyter Notebook and open `job-recommendation.ipynb`:
 
 ```bash
 jupyter notebook
 ```
 
-### Use the recommendation function
+#### Use the recommendation function
 
 The notebook includes a function named `recommend_job_title(...)` that accepts a skill string and returns recommended job titles using similarity scoring.
 
@@ -84,8 +133,8 @@ recommend_job_title(
 )
 ```
 
-## Notes
 
-- The project uses a content-based recommendation approach driven by skills text and job metadata.
-- The data used in the notebook is based on sampled job listings and synthetic user behavior, making it suitable for prototyping and experimentation.
-- The repository is designed as a capstone-style project and can be extended to support collaborative filtering, ranking models, or deployment as a web application.
+##### Contact and Further Information
+
+Author Email: parul.bhasin16@gmail.com
+
